@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #D8C9A8; /* kraft */
+  --foreground: #22201B; /* ledger-ink */
+  
+  --kraft: #D8C9A8;
+  --ledger-ink: #22201B;
+  --crate-blue: #1F4E8C;
+  --scrap-rust: #A3512B;
+  --bale-green: #5C6B4F;
+  --surface: #FFFFFF;
+
+  --card: #FFFFFF;
+  --card-foreground: #22201B;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #22201B;
+
+  --primary: #1F4E8C;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #D8C9A8;
+  --secondary-foreground: #22201B;
+
+  --muted: #e9deca;
+  --muted-foreground: #4a4a4a;
+
+  --accent: #1F4E8C;
+  --accent-foreground: #FFFFFF;
+
+  --destructive: #A3512B;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #c3b492;
+  --input: #c3b492;
+  --ring: #1F4E8C;
+
+  --radius: 0.2rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-kraft: var(--kraft);
+  --color-ledger-ink: var(--ledger-ink);
+  --color-crate-blue: var(--crate-blue);
+  --color-scrap-rust: var(--scrap-rust);
+  --color-bale-green: var(--bale-green);
+  --color-surface: var(--surface);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius: var(--radius);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-source-serif);
+  --font-mono: var(--font-ibm-plex);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  /* Torn-edge ticket card — the recurring collection-event / manifest motif */
+  .ticket-card {
+    @apply bg-surface relative;
+    clip-path: polygon(
+      0 0, 100% 0, 100% 100%,
+      97% 96%, 94% 100%, 91% 96%, 88% 100%, 85% 96%, 82% 100%,
+      79% 96%, 76% 100%, 73% 96%, 70% 100%, 67% 96%, 64% 100%,
+      61% 96%, 58% 100%, 55% 96%, 52% 100%, 49% 96%, 46% 100%,
+      43% 96%, 40% 100%, 37% 96%, 34% 100%, 31% 96%, 28% 100%,
+      25% 96%, 22% 100%, 19% 96%, 16% 100%, 13% 96%, 10% 100%,
+      7% 96%, 4% 100%, 1% 96%, 0 100%
+    );
+  }
+
+  /* Ink-stamp status badge — bordered, rotated, monospace uppercase */
+  .stamp-badge {
+    @apply inline-block border-[1.5px] font-mono text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm;
+    transform: rotate(-4deg);
+  }
+  .stamp-badge--verified {
+    @apply border-bale-green text-bale-green;
+  }
+  .stamp-badge--pending {
+    @apply border-scrap-rust text-scrap-rust;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--crate-blue);
+    outline-offset: 2px;
+  }
+}

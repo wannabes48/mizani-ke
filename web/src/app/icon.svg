@@ -1,0 +1,11 @@
+<svg width="200" height="200" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mizani logo mark">
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g transform="rotate(0 200 200)"><path d="M294.08,213.22 A95,95 0 0 1 213.22,294.08" fill="none" stroke="#1F4E8C" stroke-width="15" stroke-linecap="round" marker-end="url(#arrowhead)"/></g>
+  <g transform="rotate(90 200 200)"><path d="M294.08,213.22 A95,95 0 0 1 213.22,294.08" fill="none" stroke="#1F4E8C" stroke-width="15" stroke-linecap="round" marker-end="url(#arrowhead)"/></g>
+  <g transform="rotate(180 200 200)"><path d="M294.08,213.22 A95,95 0 0 1 213.22,294.08" fill="none" stroke="#1F4E8C" stroke-width="15" stroke-linecap="round" marker-end="url(#arrowhead)"/></g>
+  <g transform="rotate(270 200 200)"><path d="M294.08,213.22 A95,95 0 0 1 213.22,294.08" fill="none" stroke="#1F4E8C" stroke-width="15" stroke-linecap="round" marker-end="url(#arrowhead)"/></g>
+</svg>
